@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Wedding Invitation - Ashraf Shabir</title>
+    <style>
+        :root {
+            --gold: #d4af37;
+            --bg-dark: #0d0016;
+            --card-purple: #1a002a;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            background: var(--bg-dark);
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; overflow: hidden;
+            font-family: 'Georgia', serif;
+            perspective: 2000px;
+        }
+
+        /* --- 3D Flip System (Fixed No Mirroring) --- */
+        .card-container {
+            width: 90%; max-width: 420px; height: 580px;
+            position: relative; transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d; cursor: pointer;
+        }
+
+        .flipped { transform: rotateY(180deg); }
+
+        .card-face {
+            position: absolute; width: 100%; height: 100%;
+            backface-visibility: hidden; border-radius: 25px;
+            border: 4px solid var(--gold);
+            display: flex; flex-direction: column; align-items: center;
+            padding: 30px; box-sizing: border-box;
+            background: var(--card-purple);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8), inset 0 0 20px rgba(212, 175, 55, 0.2);
+        }
+
+        /* Back side fixing - Text will be straight */
+        .card-back { 
+            transform: rotateY(180deg); 
+            background: #11001c; 
+            border-color: #f5e9c6;
+            justify-content: center;
+        }
+
+        /* --- Page 1 Content --- */
+        .pic-frame {
+            width: 220px; height: 280px;
+            border: 4px solid var(--gold); border-radius: 15px;
+            overflow: hidden; box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            margin-bottom: 20px;
+        }
+        .pic-frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+        .name-main {
+            font-size: 2.2rem; font-weight: bold; color: #fff;
+            text-transform: uppercase; text-align: center;
+            text-shadow: 0 0 10px var(--gold);
+            margin: 10px 0; letter-spacing: 1px;
+        }
+
+        /* --- Page 2 Content (Fixed Order) --- */
+        .section-label { color: var(--gold); letter-spacing: 3px; font-size: 1rem; margin-top: 15px; }
+        .date-box {
+            font-size: 1.6rem; color: #fff; font-weight: bold;
+            border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold);
+            padding: 10px 0; width: 100%; text-align: center; margin: 10px 0;
+        }
+        .venue-name {
+            font-size: 2.5rem; font-weight: bold; color: #fff;
+            text-shadow: 0 0 15px var(--gold);
+            text-align: center; margin: 15px 0; line-height: 1.1;
+        }
+
+        /* --- Final Thank You Screen --- */
+        #thanks-screen {
+            display: none; position: absolute; text-align: center;
+            animation: fadeIn 1s forwards;
+        }
+        .thanks-text {
+            font-size: 4rem; font-weight: bold; color: #fff;
+            text-shadow: 0 0 20px var(--gold);
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+        .btn-royal {
+            margin-top: auto; background: var(--gold); color: #000;
+            border: none; padding: 12px 35px; border-radius: 50px;
+            cursor: pointer; text-transform: uppercase; font-weight: bold;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="card-container" id="mainCard">
+        
+        <div class="card-face card-front">
+            <div class="pic-frame">
+                <img src="ashraf.jpg" alt="Mr Ashraf Shabir">
+            </div>
+            <p style="color: #f5e9c6; margin-bottom: 5px;">Invitation for Wedding of</p>
+            <h1 class="name-main">Mr Ashraf Shabir</h1>
+            <button class="btn-royal" onclick="flipCard(event)">Open Invitation</button>
+        </div>
+
+        <div class="card-face card-back">
+            <div class="section-label">CEREMONY DETAILS</div>
+            <div class="date-box">
+                31 March 2026<br>
+                <span style="font-size: 1.1rem; color: var(--gold);">Tuesday - 1:00 PM</span>
+            </div>
+
+            <div class="section-label" style="margin-top: 25px;">VENUE</div>
+            <div class="venue-name">Rehmat <br> Marriage Hall</div>
+            <p style="color: #f5e9c6; font-style: italic; text-align: center; font-size: 0.9rem;">
+                Bagh-O-Bahar Road Basti Tibbi Khan Pur
+            </p>
+            
+            <button class="btn-royal" onclick="showThanks(event)">Finish</button>
+        </div>
+
+    </div>
+
+    <div id="thanks-screen">
+        <div class="thanks-text">Thank You!</div>
+        <p style="color: var(--gold); font-size: 1.2rem; margin-top: 15px;">We wait for your precious presence.</p>
+        <button class="btn-royal" style="margin-top: 30px;" onclick="location.reload()">See Again</button>
+    </div>
+
+    <script>
+        const card = document.getElementById('mainCard');
+        const thanks = document.getElementById('thanks-screen');
+
+        function flipCard(e) {
+            e.stopPropagation();
+            card.classList.add('flipped');
+        }
+
+        function showThanks(e) {
+            e.stopPropagation();
+            card.style.opacity = '0';
+            setTimeout(() => {
+                card.style.display = 'none';
+                thanks.style.display = 'block';
+            }, 500);
+        }
+    </script>
+
+</body>
+</html>
